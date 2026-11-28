@@ -41,7 +41,7 @@ def __stopdate(today, mode:int):
 def scrap_nfu_to_csv():
     def __scrap_to_csv() -> None:
         today = datetime.datetime.today().date()
-        stopyear, stopmonth, stopday = __stopdate(today, 1)
+        stopyear, stopmonth, stopday = __stopdate(today, 2)
             
         page = 0
         run = True
@@ -78,16 +78,20 @@ def scrap_nfu_to_csv():
                             run = False
                             break         
                     
-                    content = row.find("td", class_="i-annc__content")
-                    title = content.get_text(strip=True)
-                    
-                    feedsource = content.find("a", class_ = "feed-source").get_text(strip=True)
-                    
-                    link = content.find("a", class_="i-annc__title")
-                    herf = "https://nfu.edu.tw"+link["href"]
-                    
-                    
-                    data.append(f"\"{date}\",\"{feedsource}\",\"{title}\",\"{herf}\"")
+                    try:
+                        content = row.find("td", class_="i-annc__content")
+                        title = content.get_text(strip=True)
+                        
+                        if not(content.find("a", class_ = "feed-source")) is None:
+                            feedsource = content.find("a", class_ = "feed-source").get_text(strip=True)
+                        
+                        link = content.find("a", class_="i-annc__title")
+                        herf = "https://nfu.edu.tw"+link["href"]
+                        
+                        
+                        data.append(f"\"{date}\",\"{feedsource}\",\"{title}\",\"{herf}\"")
+                    except:
+                        continue
             
             if not(data is None):
                 print()
