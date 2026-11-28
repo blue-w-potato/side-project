@@ -1,6 +1,8 @@
 import matplotlib.pyplot as plt
 import tkinter as tk
 import title
+from pathlib import Path
+BASE_DIR = Path(__file__).resolve().parent
 
 class main:
     Categorys = [ plt.scatter, plt.plot ]
@@ -19,12 +21,15 @@ class main:
     
     
     def button_command( Category, screen, Cat, data, table ):
+        title_Canva_type_path = BASE_DIR / "title" / "Canva_type.txt"
+        Canva_type_path = BASE_DIR /  "Canva_type.txt"
+        
         plt.clf()
         main.Categorys[Cat](data[0],data[1])
-        with open( file = "C:\\Users\\88690\\Desktop\\side-project\\nice\\rubiks_cube_speed_analyzer\\main\\title\\Canva_type.txt", mode = "wt", encoding = "utf-8" ) as txt:
+        with open( file = title_Canva_type_path, mode = "wt", encoding = "utf-8" ) as txt:
             print( main.Categorys_name[Cat], end = "", file = txt )
         
-        with open( file = "C:\\Users\\88690\\Desktop\\side-project\\nice\\rubiks_cube_speed_analyzer\\main\\Canva_type.txt", mode = "wt", encoding = "utf-8" ) as txt:
+        with open( file = Canva_type_path, mode = "wt", encoding = "utf-8" ) as txt:
             print( main.Categorys_name[Cat], end = "", file = txt )
         plt.xlabel("Speed")
         plt.ylabel("Time")

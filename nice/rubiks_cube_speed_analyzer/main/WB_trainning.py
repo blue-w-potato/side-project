@@ -1,8 +1,13 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import tkinter as tk
+from pathlib import Path
 from get_original_data import get_Categorys, get_data
 import numpy as np
+
+BASE_DIR = Path(__file__).resolve().parent
+WBS_PATH = BASE_DIR / "WBs.txt"
+
 
 def cost_function( x, y, w, b ):
         y_pred = x*w + b
@@ -54,5 +59,5 @@ def Trainning():
         a = gradient_descent( Category )
         print( "finish" )
         datas += a
-    with open( file = "C:\\Users\\88690\\Desktop\\side-project\\nice\\rubiks_cube_speed_analyzer\\main\\WBs.txt", mode = "wt", encoding = "utf-8" ) as txtfile:
+    with open( file = WBS_PATH, mode = "wt", encoding = "utf-8" ) as txtfile:
         print( datas, end = "", file = txtfile )

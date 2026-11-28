@@ -1,8 +1,15 @@
 import tkinter as tk
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+CATEGORY_PATH = BASE_DIR / "title" / "Category.txt"
+CANVA_TYPE_PATH = BASE_DIR / "title" / "Canva_type.txt"
+
+
 def main( screen ):
-    with open( file = "C:\\Users\\88690\\Desktop\\side-project\\nice\\rubiks_cube_speed_analyzer\\main\\title\\Category.txt", mode = "r", encoding = "utf-8" ) as txt:
+    with open( file = CATEGORY_PATH, mode = "r", encoding = "utf-8" ) as txt:
         title_1 = txt.readline()
-    with open( file = "C:\\Users\\88690\\Desktop\\side-project\\nice\\rubiks_cube_speed_analyzer\\main\\title\\Canva_type.txt", mode = "r", encoding = "utf-8" ) as txt:
+    with open( file = CANVA_TYPE_PATH, mode = "r", encoding = "utf-8" ) as txt:
         title_2 = txt.readline()
 
     title = tk.Label(
